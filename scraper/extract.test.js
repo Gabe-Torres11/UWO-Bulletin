@@ -73,4 +73,23 @@ describe('extractPage', () => {
     const result = extractPage($, PROGRAM_URL, 'undergraduate');
     expect(result.url).toBe(PROGRAM_URL);
   });
+
+  test('derives section "general" for non-program non-policy URL', () => {
+    const $ = cheerio.load(programHtml);
+    const result = extractPage($, 'https://www.uwosh.edu/bulletins/undergraduate-25-27/about/', 'undergraduate');
+    expect(result.section).toBe('general');
+  });
+
+  test('strips query string from id slug', () => {
+    const $ = cheerio.load(programHtml);
+    const result = extractPage($, 'https://www.uwosh.edu/bulletins/undergraduate-25-27/programs/computer-science/?tab=courses', 'undergraduate');
+    expect(result.id).toBe('undergraduate-programs-computer-science');
+  });
+
+  test('falls back to body when no content selector matches', () => {
+    const html = '<html><body><p>Only body content here.</p></body></html>';
+    const $ = cheerio.load(html);
+    const result = extractPage($, 'https://www.uwosh.edu/bulletins/undergraduate-25-27/about/', 'undergraduate');
+    expect(result.body).toContain('Only body content here');
+  });
 });

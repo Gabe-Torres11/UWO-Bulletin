@@ -7,7 +7,7 @@ const CONTENT_SELECTORS = [
 ];
 
 function extractPage($, url, bulletin) {
-  // Remove elements that are never content
+  // Mutates $: caller must not reuse $ after this call
   $('nav, header, footer, aside, script, style').remove();
 
   // Find the first matching content container
@@ -19,7 +19,7 @@ function extractPage($, url, bulletin) {
   const source = contentEl || $('body');
 
   const title = source.find('h1').first().text().trim()
-    || $('title').text().replace(/\s*[-|].*$/, '').trim();
+    || $('title').text().replace(/\s+[-–—|].*$/, '').trim();
 
   const body = source.text().replace(/\s+/g, ' ').trim();
 
@@ -28,7 +28,8 @@ function extractPage($, url, bulletin) {
   const section = sectionMatch ? sectionMatch[1] : 'general';
 
   // Build id from bulletin + section + last meaningful path slug
-  const slugMatch = url.replace(/\/$/, '').match(/\/([^/]+)$/);
+  const cleanUrl = url.split('?')[0].replace(/\/$/, '');
+  const slugMatch = cleanUrl.match(/\/([^/]+)$/);
   const slug = slugMatch ? slugMatch[1] : 'unknown';
   const id = `${bulletin}-${section}-${slug}`;
 
