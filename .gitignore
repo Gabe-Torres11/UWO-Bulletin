@@ -1,0 +1,4 @@
+node_modules/
+public/grad-index.json
+public/undergrad-index.json
+public/minisearch.min.js
