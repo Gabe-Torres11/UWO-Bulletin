@@ -69,6 +69,9 @@ async function scrapeBulletin(config) {
   }
 
   console.log(`\nExtracted ${docs.length} documents`);
+  if (docs.length < 10) {
+    throw new Error(`Only ${docs.length} documents extracted from ${config.type} bulletin. Check that the root URL is accessible and links correctly.`);
+  }
   fs.mkdirSync(path.dirname(config.outputFile), { recursive: true });
   fs.writeFileSync(config.outputFile, JSON.stringify(docs, null, 2));
   console.log(`Written → ${config.outputFile}`);
