@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UW Oshkosh Bulletin Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo-text">UW OSHKOSH</span>
+      <span class="header-title">Bulletin Search</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="search-card">
+      <label for="search-input" class="search-label">
+        Search the Academic Bulletin
+      </label>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Search programs, courses, policies…"
+        autocomplete="off"
+        aria-label="Search the bulletin"
+      >
+      <div class="filter-bar" role="group" aria-label="Filter by bulletin">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="undergraduate">Undergraduate</button>
+        <button class="filter-btn" data-filter="graduate">Graduate</button>
+      </div>
+    </div>
+
+    <div class="results-area">
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="results"></div>
+    </div>
+  </main>
+
+  <script src="minisearch.min.js"></script>
+  <script src="search-app.js"></script>
+</body>
+</html>
